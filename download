@@ -1,0 +1,7 @@
+# Never commit real employee data
+*.xlsx
+!template/IT_Helpdesk_Template.xlsx
+*.csv
+seed.real.json
+.DS_Store
+.clasp.json

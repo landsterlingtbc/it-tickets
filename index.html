@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Ahmed Alrayah Suliman">
+<title>IT Ticket · بوابة الدعم الفني</title>
+<meta name="theme-color" content="#1b2550">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IT Ticket">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#1b2550;overflow:hidden}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#1b2550}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    background:radial-gradient(520px 420px at 50% 40%,#0d7f8666,transparent 70%),linear-gradient(150deg,#1b2550,#141c3d 45%,#0a4f57);
+    color:#fff;font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;transition:opacity .4s;z-index:2}
+  #splash img{width:120px;height:120px;border-radius:24px}
+  #splash b{font-size:26px}
+  .ring{width:34px;height:34px;border:3px solid #ffffff33;border-top-color:#7fe3e6;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  #slow{display:none;text-align:center;opacity:.85}
+  #slow a{color:#7fe3e6}
+  #splash.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="assets/icon-192.png" alt="MEEM">
+  <b>IT Ticket</b>
+  <span>بوابة الدعم الفني وعهد تقنية المعلومات</span>
+  <div class="ring" aria-hidden="true"></div>
+  <div id="slow">إذا لم تظهر الصفحة <a id="open" target="_top">اضغط هنا لفتحها مباشرة</a></div>
+</div>
+<iframe id="app" title="IT Ticket" allow="clipboard-write; fullscreen"></iframe>
+<script>
+  // رابط تطبيق الويب من Apps Script (Deploy > Manage deployments > Web app URL)
+  const APP_URL = "https://script.google.com/macros/s/AKfycbyvzEMwGmmpyt4ixE-hs0vSNO5aIx7I4irtrfAxTqF6L4gv4WndWsqdV1SrkiTDPNMFSg/exec";
+  const f = document.getElementById('app'), sp = document.getElementById('splash');
+  document.getElementById('open').href = APP_URL;
+  f.addEventListener('load', () => setTimeout(() => sp.classList.add('gone'), 400));
+  setTimeout(() => { document.getElementById('slow').style.display = 'block'; }, 10000);
+  f.src = APP_URL;
+</script>
+</body>
+</html>
